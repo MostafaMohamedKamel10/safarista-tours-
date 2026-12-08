@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سفاريستا تورز | Safarista Tours</title>
+    <!-- تحميل خط Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+        theme: {
+        extend: {
+        fontFamily: { sans: ['Cairo', 'sans-serif'] },
+        colors: {
+        brand: { 50: '#f0fdfa', 600: '#0d9488', 700: '#0f766e', 900: '#0f172a' },
+        accent: { 500: '#f59e0b', 600: '#d97706' }
+        }
+        }
+        }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- ================= 1. الشريط العلوي المبسط ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+            <!-- الشعار -->
+            <image src="IMG-20261208-WA0070.jpg" width="100" 
+                   <a href="#" class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-plane-departure"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold text-slate-900 block leading-none">سفاريستا تورز</span>
+                    <span class="text-[11px] font-bold text-brand-600" dir="ltr">Safarista Tours</span>
+                </div>
+            </a>
+
+            <!-- زر الحجز -->
+            <button onclick="openBookingModal()" class="bg-accent-500 hover:bg-accent-600 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">
+                احجز الآن
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= 2. الواجهة الرئيسية الهادئة (Hero) ================= -->
+    <section class="relative bg-slate-900 text-white py-20 sm:py-28 px-4 text-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80"
+             onerror="this.src='https://placehold.co/1600x900/0f766e/ffffff?text=Safarista+Tours'"
+             alt="سفاريستا تورز"
+             class="absolute inset-0 w-full h-full object-cover opacity-35">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+
+        <div class="relative z-10 max-w-2xl mx-auto">
+            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">
+                رحلتك القادمة تبدأ من هنا
+            </h1>
+            <p class="text-slate-200 text-base sm:text-lg mb-8 leading-relaxed">
+                أفضل عروض السياحة الداخلية والخارجية والعمرة مع سفاريستا تورز، بكل بساطة وراحة بال.
+            </p>
+            <a href="#packages" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold px-7 py-3.5 rounded-2xl shadow-lg transition-all">
+                <span>استكشف الباقات</span>
+                <i class="fa-solid fa-arrow-down text-sm"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ================= 3. الباقات السياحية (4 باقات أساسية) ================= -->
+    <section id="packages" class="py-16 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">أبرز عروضنا السياحية</h2>
+            <p class="text-slate-500 text-sm mt-1">اختر وجهتك المفضلة واحجز في ثوانٍ</p>
+        </div>
+
+        <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- يتم توليد البطاقات عبر JavaScript -->
+        </div>
+    </section>
+
+    <!-- ================= 4. مميزاتنا (3 نقاط مختصرة) ================= -->
+    <section class="py-14 bg-white border-t border-slate-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                <div class="p-6 rounded-2xl bg-slate-50">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl mx-auto mb-3">
+                        <i class="fa-solid fa-tag"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-1">أسعار تنافسية</h3>
+                    <p class="text-xs text-slate-500">باقات واضحة بدون أي تكاليف إضافية مفاجئة.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-accent-600 flex items-center justify-center text-xl mx-auto mb-3">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-1">متابعة مستمرة</h3>
+                    <p class="text-xs text-slate-500">فريقنا معك خطوة بخطوة طوال رحلتك.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50">
+                    <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl mx-auto mb-3">
+                        <i class="fa-solid fa-check-circle"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-1">حجز سريع ومضمون</h3>
+                    <p class="text-xs text-slate-500">إجراءات حجز ميسرة وتأكيد فوري لرحلتك.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. التذييل المختصر (Footer) ================= -->
+    <footer class="bg-slate-900 text-slate-400 py-6 px-4 text-xs">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
+            <p class="text-slate-300 font-semibold">© 2026 سفاريستا تورز (Safarista Tours). جميع الحقوق محفوظة.</p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <span dir="ltr"><i class="fa-solid fa-phone text-brand-600 ml-1"></i> 01201871257</span>
+               
+                <span><i class="fa-solid fa-envelope text-brand-600 ml-1"></i> info@safarista-tours.com</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= 6. نافذة الحجز فائقة البساطة (Modal) ================= -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-lg font-extrabold text-slate-900">احجز رحلتك مع سفاريستا تورز</h3>
+                <button onclick="closeBookingModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- نموذج الحجز المبسط -->
+            <form id="booking-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">اختر الباقة</label>
+                    <select id="modal-trip-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">الاسم</label>
+                    <input type="text" id="modal-name" required placeholder="اكتب اسمك هنا"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">رقم الهاتف / واتساب</label>
+                    <input type="tel" id="modal-phone" required placeholder="010xxxxxxxx"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
+                </div>
+
+                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl transition-colors cursor-pointer">
+                    إرسال طلب الحجز
+                </button>
+            </form>
+
+            <!-- رسالة التأكيد -->
+            <div id="booking-success" class="hidden text-center py-4 space-y-3">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mx-auto">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 class="text-lg font-extrabold text-slate-900">تم استلام طلبك بنجاح!</h4>
+                <p id="booking-summary" class="text-xs text-slate-600 leading-relaxed"></p>
+                <button onclick="closeBookingModal()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold cursor-pointer">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 4 باقات أساسية فقط
+        const packagesData = [
+        {
+        title: "الفيوم",
+        duration: "قرية تونس و وادي الريان و جبل المادورة",
+        price: "500 ج.م",
+        image: "a988e16a.jpeg",
+        fallback: "0d9488"
+        },
+       
+        {
+        title: "رحلة العمرة المميزة",
+        duration: "10 أيام / 9 ليالي",
+        price: "36,500 ج.م",
+        image: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=600&q=80",
+        fallback: "b45309"
+        },
+        {
+        title: "االقاهرة",
+        duration: "دريم بارك و المقطم",
+        price: "499.5 ج.م",
+        image: "OIP.webp",
+        fallback: "d97706"
+        }
+        ];
+
+        const grid = document.getElementById('packages-grid');
+        const tripSelect = document.getElementById('modal-trip-select');
+
+        // عرض البطاقات
+        grid.innerHTML = packagesData.map(pkg => `
+        <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
+        <div>
+        <img src="${pkg.image}"
+        onerror="this.src='https://placehold.co/600x400/${pkg.fallback}/ffffff?text=${encodeURIComponent(pkg.title)}'"
+        alt="${pkg.title}"
+        class="w-full h-44 object-cover">
+        <div class="p-4">
+        <span class="text-xs text-brand-600 font-semibold">${pkg.duration}</span>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">${pkg.title}</h3>
+        </div>
+        </div>
+        <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <span class="font-extrabold text-brand-700">${pkg.price}</span>
+        <button onclick="openBookingModal('${pkg.title}')" class="px-4 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold cursor-pointer">
+        احجز
+        </button>
+        </div>
+        </div>
+        `).join('');
+
+        // تعبئة قائمة الاختيار
+        tripSelect.innerHTML = packagesData.map(pkg =>
+        `<option value="${pkg.title}">${pkg.title} (${pkg.price})</option>`
+        ).join('') + `<option value="رحلة خاصة حسب الطلب">رحلة خاصة حسب الطلب</option>`;
+
+        // التحكم بنافذة الحجز
+        const modal = document.getElementById('booking-modal');
+        const form = document.getElementById('booking-form');
+        const successBox = document.getElementById('booking-success');
+
+        function openBookingModal(title = '') {
+        form.classList.remove('hidden');
+        successBox.classList.add('hidden');
+        if (title) tripSelect.value = title;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        }
+
+        modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeBookingModal();
+        });
+
+        form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('modal-name').value;
+        const phone = document.getElementById('modal-phone').value;
+        const trip = tripSelect.value;
+
+        document.getElementById('booking-summary').innerHTML =
+        `شكراً <strong>${name}</strong>، تم استلام طلبك لباقة <strong>${trip}</strong> وسنتواصل معك على <span dir="ltr" class="font-bold">${phone}</span> قريباً.`;
+
+        form.classList.add('hidden');
+        successBox.classList.remove('hidden');
+        form.reset();
+        });
+    </script>
+</body>
+</html>
