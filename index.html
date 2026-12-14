@@ -33,7 +33,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
             <!-- الشعار -->
             <a href="#" class="flex items-center gap-2.5">
-                <img src="IMG-20261208-WA0070.jpg"
+                <img src="./image/IMG-20261208-WA0070.jpg"
                      onerror="this.style.display='none'"
                      alt="شعار سفاريستا تورز"
                      class="w-10 h-10 rounded-xl object-cover shadow-sm">
@@ -201,52 +201,58 @@
         // الباقات السياحية
         const packagesData = [
             {
+                title: "القاهرة",
+                duration: "دريم بارك والمقطم",
+                price: "500 ج.م",
+                image: "./image/OIP.webp",
+                fallback: "d97706"
+            },
+            {
                 title: "الفيوم",
                 duration: "قرية تونس ووادي الريان وجبل المدورة",
-                price: "500 ج.م",
-                image: "a988e16a.jpeg",
-                fallback: "0d9488"
+                image: "./image/a988e16a.jpeg",
+                fallback: "0d9488",
+                unavailable:true
+                
             },
+            
+        
             {
                 title: "رحلة العمرة المميزة",
                 duration: "10 أيام / 9 ليالي",
-                price: "36,500 ج.م",
                 image: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=600&q=80",
-                fallback: "b45309"
+                fallback: "b45309",
+                unavailable:true
             },
-            {
-                title: "القاهرة",
-                duration: "دريم بارك والمقطم",
-                price: "499.5 ج.م",
-                image: "OIP.webp",
-                fallback: "d97706"
-            }
+            
         ];
+        
 
         const grid = document.getElementById('packages-grid');
         const tripSelect = document.getElementById('modal-trip-select');
 
         // عرض البطاقات
         grid.innerHTML = packagesData.map(pkg => `
-            <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                <div>
-                    <img src="${pkg.image}"
-                         onerror="this.src='https://placehold.co/600x400/${pkg.fallback}/ffffff?text=${encodeURIComponent(pkg.title)}'"
-                         alt="${pkg.title}"
-                         class="w-full h-44 object-cover">
-                    <div class="p-4">
-                        <span class="text-xs text-brand-600 font-semibold">${pkg.duration}</span>
-                        <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">${pkg.title}</h3>
-                    </div>
-                </div>
-                <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-                    <span class="font-extrabold text-brand-700">${pkg.price}</span>
-                    <button onclick="openBookingModal('${pkg.title}')" class="px-4 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold cursor-pointer">
-                        احجز
-                    </button>
-                </div>
+    <div class="relative bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between ${pkg.unavailable ? 'opacity-60' : ''}">
+        ${pkg.unavailable ? '<span class="absolute top-3 right-3 z-10 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-lg shadow">غير متاحة حاليًا</span>' : ''}
+        <div>
+            <img src="${pkg.image}"
+                 onerror="this.src='https://placehold.co/600x400/${pkg.fallback}/ffffff?text=${encodeURIComponent(pkg.title)}'"
+                 alt="${pkg.title}"
+                 class="w-full h-44 object-cover ${pkg.unavailable ? 'grayscale' : ''}">
+            <div class="p-4">
+                <span class="text-xs text-brand-600 font-semibold">${pkg.duration}</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">${pkg.title}</h3>
             </div>
-        `).join('');
+        </div>
+        <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-extrabold text-brand-700">${pkg.price || ''}</span>
+            ${pkg.unavailable
+                ? `<button disabled class="px-4 py-1.5 rounded-lg bg-slate-300 text-slate-500 text-xs font-bold cursor-not-allowed">غير متاحة</button>`
+                : `<button onclick="openBookingModal('${pkg.title}')" class="px-4 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold cursor-pointer">احجز</button>`}
+        </div>
+    </div>
+`).join('');
 
         // تعبئة قائمة الاختيار
         tripSelect.innerHTML = packagesData.map(pkg =>
